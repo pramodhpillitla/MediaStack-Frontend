@@ -1,6 +1,6 @@
 # MediaStack Frontend
 
-React + Vite + Tailwind CSS v4 client for the MediaStack video platform (`Backend_YT`).
+React + Vite + Tailwind CSS v4 client for the MediaStack video platform.
 
 ## Stack
 - **React 19** & **Vite**
