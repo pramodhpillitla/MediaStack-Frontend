@@ -1,16 +1,35 @@
-# React + Vite
+# MediaStack Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite + Tailwind CSS v4 client for the MediaStack video platform (`Backend_YT`).
 
-Currently, two official plugins are available:
+## Stack
+- **React 19** & **Vite**
+- **Tailwind CSS v4** (`@tailwindcss/vite`) & **Lucide React**
+- **React Router v7**
+- **Axios** (configured with `withCredentials: true` and an automatic `/users/refresh-token` 401 retry interceptor)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Development
 
-## React Compiler
+1. Make sure the backend server in `../Backend_YT` is running on `http://localhost:8000`.
+2. Install dependencies and start the dev server:
+   ```powershell
+   npm install
+   npm run dev
+   ```
+3. Open `http://localhost:5173`. All `/api` requests are automatically proxied to `http://localhost:8000` via `vite.config.js`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
+- `npm run dev` — Start Vite development server
+- `npm run build` — Build production bundle
+- `npm run lint` — Run ESLint
+- `npm run preview` — Preview production build
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Routes & Pages
+- `/` — Home feed with keyword search (`?q=`) and pagination
+- `/watch/:videoId` — Video player, likes, subscribe button, Up Next sidebar, and comments
+- `/c/:username` — Public channel page
+- `/login` & `/register` — Authentication pages
+- `/upload` — Protected video & thumbnail upload studio with progress bar
+- `/studio` — Protected creator dashboard (edit metadata/thumbnail, delete videos)
+- `/subscriptions` — Protected subscribed channels list
+- `/settings` — Protected profile, avatar, cover banner, and password settings
