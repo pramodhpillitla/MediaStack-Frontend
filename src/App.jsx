@@ -6,14 +6,12 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Home from "./pages/Home";
 import Watch from "./pages/Watch";
-
-function PlaceholderPage({ title }) {
-    return (
-        <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center">
-            <h1 className="text-2xl font-semibold text-zinc-100">{title}</h1>
-        </div>
-    );
-}
+import Channel from "./pages/Channel";
+import Upload from "./pages/Upload";
+import Studio from "./pages/Studio";
+import Subscriptions from "./pages/Subscriptions";
+import Settings from "./pages/Settings";
+import NotFound from "./pages/NotFound";
 
 export default function App() {
     return (
@@ -29,28 +27,19 @@ export default function App() {
                         {/* Public */}
                         <Route path="/" element={<Home />} />
                         <Route path="/watch/:videoId" element={<Watch />} />
-                        <Route
-                            path="/c/:username"
-                            element={<PlaceholderPage title="Channel" />}
-                        />
+                        <Route path="/c/:username" element={<Channel />} />
 
                         {/* Protected */}
                         <Route element={<ProtectedRoute />}>
-                            <Route path="/upload" element={<PlaceholderPage title="Upload" />} />
-                            <Route path="/studio" element={<PlaceholderPage title="Studio" />} />
-                            <Route
-                                path="/subscriptions"
-                                element={<PlaceholderPage title="Subscriptions" />}
-                            />
-                            <Route
-                                path="/settings"
-                                element={<PlaceholderPage title="Settings" />}
-                            />
+                            <Route path="/upload" element={<Upload />} />
+                            <Route path="/studio" element={<Studio />} />
+                            <Route path="/subscriptions" element={<Subscriptions />} />
+                            <Route path="/settings" element={<Settings />} />
                         </Route>
                     </Route>
 
                     {/* Fallback */}
-                    <Route path="*" element={<PlaceholderPage title="404 - Not Found" />} />
+                    <Route path="*" element={<NotFound />} />
                 </Routes>
             </AuthProvider>
         </BrowserRouter>
