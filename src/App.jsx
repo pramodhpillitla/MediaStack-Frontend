@@ -4,6 +4,8 @@ import ProtectedRoute from "./components/common/ProtectedRoute";
 import AppLayout from "./components/layout/AppLayout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Home from "./pages/Home";
+import Watch from "./pages/Watch";
 
 function PlaceholderPage({ title }) {
     return (
@@ -25,11 +27,8 @@ export default function App() {
                     {/* Main App Shell Routes */}
                     <Route element={<AppLayout />}>
                         {/* Public */}
-                        <Route path="/" element={<PlaceholderPage title="Home" />} />
-                        <Route
-                            path="/watch/:videoId"
-                            element={<PlaceholderPage title="Watch" />}
-                        />
+                        <Route path="/" element={<Home />} />
+                        <Route path="/watch/:videoId" element={<Watch />} />
                         <Route
                             path="/c/:username"
                             element={<PlaceholderPage title="Channel" />}
