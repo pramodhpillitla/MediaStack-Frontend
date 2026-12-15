@@ -2,6 +2,8 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/common/ProtectedRoute";
 import AppLayout from "./components/layout/AppLayout";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function PlaceholderPage({ title }) {
     return (
@@ -17,8 +19,8 @@ export default function App() {
             <AuthProvider>
                 <Routes>
                     {/* Standalone Auth Routes */}
-                    <Route path="/login" element={<PlaceholderPage title="Login" />} />
-                    <Route path="/register" element={<PlaceholderPage title="Register" />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/register" element={<Register />} />
 
                     {/* Main App Shell Routes */}
                     <Route element={<AppLayout />}>
